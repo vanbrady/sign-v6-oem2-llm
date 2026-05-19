@@ -1,0 +1,76 @@
+id: web_forms.create_web_form
+title: Create a web form
+status: active
+summary: >
+  Create a reusable web form (historically called a widget) that can be hosted,
+  embedded, and reused by multiple signers.
+
+scope:
+  rest_version: v6
+  auth_profile: OEM2_JWT_ONLY
+
+resource_family:
+  - transientDocuments
+  - widgets
+
+aliases:
+  - create_widget
+  - create_webform
+  - create_reusable_form
+
+prerequisites:
+  - oem2_jwt_access_token_available
+  - correct_api_access_point_resolved
+  - source_document_available
+
+entrypoints:
+  - method: POST
+    path: /transientDocuments
+    purpose: Upload the source file if starting from a local file
+  - method: POST
+    path: /widgets
+    purpose: Create the web form resource
+
+follow_up_operations:
+  - method: GET
+    path: /widgets/{widgetId}
+    purpose: Retrieve web form details
+  - method: GET
+    path: /widgets/{widgetId}/agreements
+    purpose: Retrieve agreements generated from the web form
+  - method: GET
+    path: /widgets/{widgetId}/formData
+    purpose: Retrieve data entered through the web form
+  - method: POST
+    path: /widgets/{widgetId}/views
+    purpose: Retrieve view-related URLs for the web form
+
+outputs:
+  - widgetId
+  - hosted_or_embeddable_web_form
+  - child_agreements
+
+when_to_use:
+  - when the same form must be reused by many signers
+  - when a form should be hosted on a site or embedded into an application
+  - when each submission should generate downstream signer agreements
+
+when_not_to_use:
+  - when only a one-time agreement send is needed
+  - when a reusable library template without public signer interaction is the better fit
+
+notes:
+  - Adobe documentation uses both web form and widget terminology
+  - this repository explains the concept as web form but preserves the API resource name widgets
+  - web form flows commonly pair with webhook notifications and downstream agreement tracking
+
+related_use_cases:
+  - intake.upload_transient_document
+  - notifications.create_webhook
+  - agreements.get_form_data
+
+source_documents:
+  - title: Create embedded e-Signature and document experiences
+    url: https://experienceleague.adobe.com/en/docs/document-cloud-learn/sign-learning-hub/develop/custom/embeddedesignature
+  - title: Adobe Acrobat Sign API - FAQ
+    url: https://helpx.adobe.com/sign/faq/api.html

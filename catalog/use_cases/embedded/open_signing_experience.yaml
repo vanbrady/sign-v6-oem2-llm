@@ -1,0 +1,73 @@
+id: embedded.open_signing_experience
+title: Open an embedded or app-adjacent signing experience
+status: active
+summary: >
+  Use Sign APIs and related event mechanisms to open or coordinate a signing experience
+  inside or alongside an external application.
+
+scope:
+  rest_version: v6
+  auth_profile: OEM2_JWT_ONLY
+
+resource_family:
+  - agreements
+  - views
+  - signingUrls
+
+aliases:
+  - embedded_signing
+  - open_signing_ui
+  - in_app_signing
+  - launch_signing_experience
+
+prerequisites:
+  - oem2_jwt_access_token_available
+  - agreementId_available_or_obtainable
+  - host_application_can_open_embedded_or_adjacent_sign_experience
+
+entrypoints:
+  - method: GET
+    path: /agreements/{agreementId}/signingUrls
+    purpose: Retrieve signing URLs for current signing participants
+  - method: POST
+    path: /agreements/{agreementId}/views
+    purpose: Retrieve agreement views for embedded or managed experience variants
+
+follow_up_operations:
+  - method: web_message_events
+    path: embedded_ui_event_channel
+    purpose: Receive page-load, workflow, and user-action feedback from embedded Sign UI
+  - method: POST
+    path: /webhooks
+    purpose: Receive server-to-server status updates outside the browser session
+
+outputs:
+  - signing_url
+  - view_url
+  - embedded_event_stream
+
+when_to_use:
+  - when the external application needs to keep the user in or near the app flow
+  - when signing should be launched from within an existing platform or portal
+  - when UI events or redirects are useful to coordinate the client experience
+
+when_not_to_use:
+  - when only a back-end send-and-track flow is needed with no UI orchestration
+  - when a reusable public web form is the better fit
+
+notes:
+  - embedded and app-adjacent flows can use signing URLs, views, web message events, or webhooks
+  - user-interface feedback and server-side notifications are complementary, not mutually exclusive
+  - repo policy still restricts auth guidance to OEM2 JWT only
+
+related_use_cases:
+  - agreements.send_for_signature
+  - agreements.track_status
+  - notifications.create_webhook
+  - web_forms.create_web_form
+
+source_documents:
+  - title: Create embedded e-Signature and document experiences
+    url: https://experienceleague.adobe.com/en/docs/document-cloud-learn/sign-learning-hub/develop/custom/embeddedesignature
+  - title: Acrobat Sign API Overview
+    url: https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/

@@ -1,0 +1,62 @@
+id: agreements.download_combined_document
+title: Download the combined document for an agreement
+status: active
+summary: >
+  Retrieve the final combined PDF for an agreement, typically after signing is complete.
+
+scope:
+  rest_version: v6
+  auth_profile: OEM2_JWT_ONLY
+
+resource_family:
+  - agreements
+
+aliases:
+  - download_signed_pdf
+  - get_final_pdf
+  - get_combined_document
+  - retrieve_completed_document
+
+prerequisites:
+  - oem2_jwt_access_token_available
+  - agreementId_available
+
+entrypoints:
+  - method: GET
+    path: /agreements/{agreementId}/combinedDocument
+    purpose: Retrieve the combined PDF document for the agreement
+
+follow_up_operations:
+  - method: GET
+    path: /agreements/{agreementId}
+    purpose: Confirm agreement state before retrieval
+  - method: GET
+    path: /agreements/{agreementId}/documents
+    purpose: Inspect associated individual documents if needed
+
+outputs:
+  - combined_pdf_stream
+
+when_to_use:
+  - when the integration needs the final signed agreement as a single PDF
+  - when downstream archival or storage is required
+  - when a completed agreement must be transferred to another system
+
+when_not_to_use:
+  - when the app needs field data rather than the signed artifact
+  - when the audit trail is the primary requirement
+
+notes:
+  - commonly used after completion of an agreement
+  - often paired with webhook notifications so download can happen automatically
+
+related_use_cases:
+  - agreements.track_status
+  - agreements.download_audit_trail
+  - notifications.create_webhook
+
+source_documents:
+  - title: Getting Started with Acrobat Sign API
+    url: https://experienceleague.adobe.com/en/docs/acrobat-services-learn/tutorials/acrobatsign/signapi
+  - title: Acrobat Sign API Overview
+    url: https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/

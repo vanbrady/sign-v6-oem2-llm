@@ -1,0 +1,84 @@
+id: agreements.send_for_signature
+title: Send an agreement for signature
+status: active
+summary: >
+  Create and send an agreement for e-signature, typically by first uploading a file
+  as a transient document and then creating the agreement.
+
+scope:
+  rest_version: v6
+  auth_profile: OEM2_JWT_ONLY
+
+resource_family:
+  - transientDocuments
+  - agreements
+
+aliases:
+  - request_signature
+  - send_document
+  - send_agreement
+  - create_agreement_for_signature
+
+prerequisites:
+  - oem2_jwt_access_token_available
+  - correct_api_access_point_resolved
+  - document_source_available
+  - recipient_information_available
+
+entrypoints:
+  - method: POST
+    path: /transientDocuments
+    purpose: Upload the source file if starting from a file
+  - method: POST
+    path: /agreements
+    purpose: Create and send the agreement for signature
+
+follow_up_operations:
+  - method: GET
+    path: /agreements/{agreementId}
+    purpose: Retrieve agreement metadata and status
+  - method: GET
+    path: /agreements/{agreementId}/signingUrls
+    purpose: Retrieve current signing URLs
+  - method: GET
+    path: /agreements/{agreementId}/combinedDocument
+    purpose: Download the final combined document
+  - method: POST
+    path: /agreements/{agreementId}/reminders
+    purpose: Send reminders to participants
+
+outputs:
+  - agreementId
+  - agreement_status
+  - signing_urls
+  - final_combined_document
+
+when_to_use:
+  - when a document must be routed for signature
+  - when a one-time agreement is more appropriate than a reusable web form
+  - when the implementation needs a standard send-and-track flow
+
+when_not_to_use:
+  - when any signer should access the form publicly through an embedded or hosted reusable form
+  - when the flow should be modeled as a reusable web form instead of a single agreement
+
+notes:
+  - a common implementation path is upload file first, then create agreement
+  - follow-up status retrieval and document download are separate operations
+  - reminders and form-data retrieval are complementary flows
+
+related_use_cases:
+  - intake.upload_transient_document
+  - agreements.track_status
+  - agreements.send_reminder
+  - agreements.download_combined_document
+  - agreements.get_form_data
+  - notifications.create_webhook
+
+source_documents:
+  - title: Acrobat Sign API Overview
+    url: https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/
+  - title: Getting Started with Acrobat Sign API
+    url: https://experienceleague.adobe.com/en/docs/acrobat-services-learn/tutorials/acrobatsign/signapi
+  - title: Adobe Acrobat Sign API - FAQ
+    url: https://helpx.adobe.com/sign/faq/api.html

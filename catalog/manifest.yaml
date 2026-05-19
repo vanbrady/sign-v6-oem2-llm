@@ -1,0 +1,77 @@
+repo:
+  name: sign-v6-oem2-llm
+  version: 0.1.0
+  type: llm_first_implementation_atlas
+  status: starter_taxonomy
+
+scope:
+  rest_version: v6
+  auth_profile: OEM2_JWT_ONLY
+  allow_soap: false
+  allow_integration_keys: false
+  allow_non_oem_auth_guidance: false
+  canonical_web_form_term: web_form
+  supported_aliases:
+    - widget
+    - widgets
+    - template
+    - request_signature
+
+llm_contract:
+  primary_entrypoint: START_HERE.md
+  retrieval_priority:
+    - README.md
+    - catalog/manifest.yaml
+    - catalog/use_cases/*
+  selection_rule: choose_exactly_one_primary_use_case_first
+  citation_rule: cite_source_documents_from_selected_use_case
+  event_preference: prefer_webhooks_for_realtime_updates
+  explanation_style: use_case_first_then_endpoints
+
+use_case_index:
+  - id: intake.upload_transient_document
+    path: catalog/use_cases/intake/upload_transient_document.yaml
+  - id: agreements.send_for_signature
+    path: catalog/use_cases/agreements/send_for_signature.yaml
+  - id: agreements.track_status
+    path: catalog/use_cases/agreements/track_status.yaml
+  - id: agreements.send_reminder
+    path: catalog/use_cases/agreements/send_reminder.yaml
+  - id: agreements.download_combined_document
+    path: catalog/use_cases/agreements/download_combined_document.yaml
+  - id: agreements.download_audit_trail
+    path: catalog/use_cases/agreements/download_audit_trail.yaml
+  - id: agreements.get_form_data
+    path: catalog/use_cases/agreements/get_form_data.yaml
+  - id: embedded.open_signing_experience
+    path: catalog/use_cases/embedded/open_signing_experience.yaml
+  - id: web_forms.create_web_form
+    path: catalog/use_cases/web_forms/create_web_form.yaml
+  - id: notifications.create_webhook
+    path: catalog/use_cases/notifications/create_webhook.yaml
+
+resource_families:
+  - transientDocuments
+  - agreements
+  - widgets
+  - webhooks
+  - views
+  - signingUrls
+
+source_documents:
+  - title: Acrobat Sign API Overview
+    url: https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/
+  - title: Create an Application Quickstart - Adobe Developer
+    url: https://developer.adobe.com/acrobat-sign/docs/getting-started/create-app/
+  - title: Getting Started with Acrobat Sign API
+    url: https://experienceleague.adobe.com/en/docs/acrobat-services-learn/tutorials/acrobatsign/signapi
+  - title: Develop overview
+    url: https://experienceleague.adobe.com/en/docs/document-cloud-learn/sign-learning-hub/develop/develop-overview
+  - title: Create embedded e-Signature and document experiences
+    url: https://experienceleague.adobe.com/en/docs/document-cloud-learn/sign-learning-hub/develop/custom/embeddedesignature
+  - title: Adobe Acrobat Sign Developer Documentation
+    url: https://helpx.adobe.com/sign/integrations/api.html
+  - title: Adobe Acrobat Sign API Authentication: Migration Guide
+    url: https://helpx.adobe.com/sign/integrations/api-migration-guide.html
+  - title: Adobe Acrobat Sign API - FAQ
+    url: https://helpx.adobe.com/sign/faq/api.html

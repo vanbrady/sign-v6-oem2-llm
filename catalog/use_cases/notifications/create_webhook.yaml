@@ -1,0 +1,80 @@
+id: notifications.create_webhook
+title: Create a webhook for Sign events
+status: active
+summary: >
+  Register a webhook so the integration can receive server-to-server notifications
+  when subscribed Sign events occur.
+
+scope:
+  rest_version: v6
+  auth_profile: OEM2_JWT_ONLY
+
+resource_family:
+  - webhooks
+
+aliases:
+  - register_webhook
+  - subscribe_to_events
+  - receive_sign_events
+  - event_notifications
+
+prerequisites:
+  - oem2_jwt_access_token_available
+  - publicly_reachable_https_endpoint_available
+  - webhook_verification_handling_available
+  - event_subscription_scope_defined
+
+entrypoints:
+  - method: POST
+    path: /webhooks
+    purpose: Create and register a webhook
+
+follow_up_operations:
+  - method: GET
+    path: /webhooks
+    purpose: List webhooks
+  - method: GET
+    path: /webhooks/{webhookId}
+    purpose: Retrieve webhook details
+  - method: PUT
+    path: /webhooks/{webhookId}
+    purpose: Modify webhook configuration
+  - method: PUT
+    path: /webhooks/{webhookId}/state
+    purpose: Activate or deactivate a webhook
+  - method: DELETE
+    path: /webhooks/{webhookId}
+    purpose: Remove a webhook
+
+outputs:
+  - webhookId
+  - event_subscription_configuration
+  - server_to_server_notification_channel
+
+when_to_use:
+  - when the integration needs real-time updates without polling
+  - when agreement, web form, or related resource events should trigger downstream automation
+  - when document archival, status synchronization, or data extraction should happen automatically
+
+when_not_to_use:
+  - when occasional polling is sufficient and no event channel is needed
+  - when the host environment cannot expose or verify a webhook endpoint
+
+notes:
+  - Acrobat Sign verifies webhook URLs during registration
+  - webhook payload options can include agreement, document, and participant details
+  - webhooks are a preferred modern pattern over repeated status polling for real-time updates
+
+related_use_cases:
+  - agreements.track_status
+  - agreements.download_combined_document
+  - agreements.get_form_data
+  - web_forms.create_web_form
+
+source_documents:
+  - title: Develop overview
+    url: https://experienceleague.adobe.com/en/docs/document-cloud-learn/sign-learning-hub/develop/develop-overview
+  - title: Acrobat Sign API Overview
+    url: https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/
+  - title: Adobe Acrobat Sign Developer Documentation
+    url: https://helpx.adobe.com/sign/integrations/api.html

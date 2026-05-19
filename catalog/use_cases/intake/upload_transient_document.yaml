@@ -1,0 +1,67 @@
+id: intake.upload_transient_document
+title: Upload a transient document
+status: active
+summary: >
+  Upload a source file to Acrobat Sign and obtain a transientDocumentId for use in
+  downstream agreement, web form, or template creation flows.
+
+scope:
+  rest_version: v6
+  auth_profile: OEM2_JWT_ONLY
+
+resource_family:
+  - transientDocuments
+
+aliases:
+  - upload_file
+  - upload_document
+  - create_transient_document
+
+prerequisites:
+  - oem2_jwt_access_token_available
+  - correct_api_access_point_resolved
+  - source_file_available_for_upload
+
+entrypoints:
+  - method: POST
+    path: /transientDocuments
+    purpose: Upload a document and obtain a transientDocumentId
+
+follow_up_operations:
+  - method: POST
+    path: /agreements
+    purpose: Use the transient document when sending an agreement
+  - method: POST
+    path: /widgets
+    purpose: Use the transient document when creating a web form
+  - method: POST
+    path: /libraryDocuments
+    purpose: Use the transient document when creating a reusable template
+
+outputs:
+  - transientDocumentId
+
+when_to_use:
+  - when the implementation starts from a local or generated file
+  - when creating an agreement from a file upload
+  - when creating a web form from a file upload
+  - when creating a reusable library document from a file upload
+
+when_not_to_use:
+  - when you already have a reusable library document and can reference that instead
+  - when the desired flow should start from an existing workflow or template reference
+
+notes:
+  - transient documents are temporary upload artifacts
+  - a transientDocumentId is typically used as an input to another resource workflow
+  - repository policy restricts auth guidance to OEM2 JWT only
+
+related_use_cases:
+  - agreements.send_for_signature
+  - web_forms.create_web_form
+
+source_documents:
+  - title: Adobe Acrobat Sign API - FAQ
+    url: https://helpx.adobe.com/sign/faq/api.html
+  - title: Getting Started with Acrobat Sign API
+    url: https://experienceleague.adobe.com/en/docs/acrobat-services-learn/tutorials/acrobatsign/signapi

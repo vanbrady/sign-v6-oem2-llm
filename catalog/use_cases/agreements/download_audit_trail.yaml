@@ -1,0 +1,58 @@
+id: agreements.download_audit_trail
+title: Download the audit trail for an agreement
+status: active
+summary: >
+  Retrieve the audit trail associated with an agreement for compliance,
+  traceability, or downstream recordkeeping.
+
+scope:
+  rest_version: v6
+  auth_profile: OEM2_JWT_ONLY
+
+resource_family:
+  - agreements
+
+aliases:
+  - get_audit_report
+  - download_audit_report
+  - retrieve_audit_trail
+
+prerequisites:
+  - oem2_jwt_access_token_available
+  - agreementId_available
+
+entrypoints:
+  - method: GET
+    path: /agreements/{agreementId}/auditTrail
+    purpose: Retrieve the agreement audit trail artifact
+
+follow_up_operations:
+  - method: GET
+    path: /agreements/{agreementId}
+    purpose: Retrieve current agreement metadata and state
+  - method: GET
+    path: /agreements/{agreementId}/combinedDocument
+    purpose: Retrieve the final signed document alongside the audit artifact
+
+outputs:
+  - audit_trail_stream
+
+when_to_use:
+  - when proof-of-process or compliance evidence is needed
+  - when the integration stores a final agreement package including evidence artifacts
+
+when_not_to_use:
+  - when only the signed PDF is required
+  - when only current state or participant progress is needed
+
+notes:
+  - audit trail retrieval is complementary to final document retrieval
+  - many archival flows store both the combined document and the audit trail
+
+related_use_cases:
+  - agreements.download_combined_document
+  - agreements.track_status
+
+source_documents:
+  - title: Acrobat Sign API Overview
+    url: https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/

@@ -1,0 +1,59 @@
+id: agreements.get_form_data
+title: Retrieve form data from an agreement
+status: active
+summary: >
+  Retrieve data entered by users into interactive form fields for an agreement.
+
+scope:
+  rest_version: v6
+  auth_profile: OEM2_JWT_ONLY
+
+resource_family:
+  - agreements
+
+aliases:
+  - get_agreement_form_data
+  - retrieve_field_values
+  - export_agreement_form_data
+
+prerequisites:
+  - oem2_jwt_access_token_available
+  - agreementId_available
+
+entrypoints:
+  - method: GET
+    path: /agreements/{agreementId}/formData
+    purpose: Retrieve form data captured during signing
+
+follow_up_operations:
+  - method: GET
+    path: /agreements/{agreementId}
+    purpose: Retrieve agreement state and metadata
+  - method: GET
+    path: /agreements/{agreementId}/formFields
+    purpose: Inspect field definitions when field context is needed
+
+outputs:
+  - form_data_payload
+
+when_to_use:
+  - when the integration needs the business data entered into the agreement
+  - when signed field content must populate another system or report
+  - when CSV or field-export style retrieval is needed
+
+when_not_to_use:
+  - when only the final signed PDF is needed
+  - when the requirement is web-form data rather than agreement data
+
+notes:
+  - this use case focuses on field values, not the final document artifact
+  - it is often paired with webhook-driven completion handling
+
+related_use_cases:
+  - agreements.send_for_signature
+  - agreements.download_combined_document
+  - notifications.create_webhook
+
+source_documents:
+  - title: Getting Started with Acrobat Sign API
+    url: https://experienceleague.adobe.com/en/docs/acrobat-services-learn/tutorials/acrobatsign/signapi

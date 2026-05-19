@@ -1,0 +1,60 @@
+id: agreements.send_reminder
+title: Send a reminder for an agreement
+status: active
+summary: >
+  Send a reminder to agreement participants who have not yet completed their signing action.
+
+scope:
+  rest_version: v6
+  auth_profile: OEM2_JWT_ONLY
+
+resource_family:
+  - agreements
+
+aliases:
+  - remind_signer
+  - remind_participant
+  - create_agreement_reminder
+
+prerequisites:
+  - oem2_jwt_access_token_available
+  - agreementId_available
+  - target_participant_context_available
+
+entrypoints:
+  - method: POST
+    path: /agreements/{agreementId}/reminders
+    purpose: Create a reminder for agreement participants
+
+follow_up_operations:
+  - method: GET
+    path: /agreements/{agreementId}/reminders
+    purpose: Retrieve reminders associated with the agreement
+  - method: GET
+    path: /agreements/{agreementId}
+    purpose: Re-check status after reminder workflows
+
+outputs:
+  - reminderId
+  - reminder_status
+
+when_to_use:
+  - when an agreement is still pending and participants need a nudge
+  - when reminder behavior is controlled by the integrating application
+
+when_not_to_use:
+  - when the agreement is already completed, cancelled, or otherwise no longer actionable
+  - when the integration only needs status retrieval and not participant prompting
+
+notes:
+  - reminders are a follow-up action on an existing agreement
+  - this is commonly paired with status tracking or webhook-based monitoring
+
+related_use_cases:
+  - agreements.send_for_signature
+  - agreements.track_status
+  - notifications.create_webhook
+
+source_documents:
+  - title: Getting Started with Acrobat Sign API
+    url: https://experienceleague.adobe.com/en/docs/acrobat-services-learn/tutorials/acrobatsign/signapi

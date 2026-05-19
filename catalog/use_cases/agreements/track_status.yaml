@@ -1,0 +1,70 @@
+id: agreements.track_status
+title: Track agreement status
+status: active
+summary: >
+  Retrieve agreement metadata, state, and related progress information after an
+  agreement has been sent.
+
+scope:
+  rest_version: v6
+  auth_profile: OEM2_JWT_ONLY
+
+resource_family:
+  - agreements
+
+aliases:
+  - get_agreement_status
+  - check_status
+  - monitor_agreement
+  - fetch_agreement_info
+
+prerequisites:
+  - oem2_jwt_access_token_available
+  - agreementId_available
+
+entrypoints:
+  - method: GET
+    path: /agreements/{agreementId}
+    purpose: Retrieve core agreement information and current status
+
+follow_up_operations:
+  - method: GET
+    path: /agreements/{agreementId}/events
+    purpose: Retrieve agreement event history when event details are needed
+  - method: GET
+    path: /agreements/{agreementId}/members
+    purpose: Retrieve participant and membership details
+  - method: GET
+    path: /agreements/{agreementId}/signingUrls
+    purpose: Retrieve signing URLs for current signer flows
+
+outputs:
+  - agreement_status
+  - participant_state
+  - agreement_metadata
+  - event_history
+
+when_to_use:
+  - when the sender or integration needs to know if an agreement is still in progress
+  - when a workflow needs to branch based on agreement status
+  - when the app needs to display progress to users
+
+when_not_to_use:
+  - when real-time push updates are required and a webhook should be used instead
+  - when the primary need is final document retrieval rather than status inspection
+
+notes:
+  - polling is valid for basic tracking
+  - webhook-based designs are generally a better fit for real-time update requirements
+  - related endpoints can deepen status insight into events and participants
+
+related_use_cases:
+  - agreements.send_for_signature
+  - notifications.create_webhook
+  - agreements.download_combined_document
+
+source_documents:
+  - title: Getting Started with Acrobat Sign API
+    url: https://experienceleague.adobe.com/en/docs/acrobat-services-learn/tutorials/acrobatsign/signapi
+  - title: Acrobat Sign API Overview
+    url: https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/
